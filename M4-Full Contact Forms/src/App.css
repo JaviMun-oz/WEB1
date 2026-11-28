@@ -28,11 +28,17 @@ h1, h2, p { margin-top: 0; }
 .panel-heading .eyebrow { margin-bottom: 8px; font-size: 8px; }
 .panel h2 { margin: 0; color: #343730; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 400; letter-spacing: -.4px; }
 .heading-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: #69816a; background: #edf1e8; font-size: 20px; }
-.placeholder-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
-.field-line { height: 40px; border: 1px solid #eeede8; border-radius: 7px; background: #fcfcfa; }
-.field-line.wide { grid-column: 1 / -1; height: 42px; }
-.panel-hint { margin: 12px 0 20px; color: #999a91; font-size: 10px; }
-.primary-button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px 14px; border: 0; border-radius: 7px; color: white; background: #617860; font: inherit; font-size: 11px; font-weight: 600; }
+.registration-form { display: grid; gap: 12px; margin-top: 22px; }
+.form-field { display: grid; gap: 6px; }
+.form-field label { color: #65685e; font-size: 10px; font-weight: 600; }
+.form-field label span { color: #a0a096; font-weight: 400; }
+.form-field input { width: 100%; min-height: 38px; padding: 9px 11px; border: 1px solid #eeede8; border-radius: 7px; outline: none; color: #45473f; background: #fcfcfa; font: inherit; font-size: 11px; }
+.form-field input::placeholder { color: #b0b0a7; }
+.form-field input:focus { border-color: #91a18a; box-shadow: 0 0 0 3px #edf1e8; }
+.form-actions { display: flex; align-items: center; gap: 12px; margin-top: 3px; }
+.primary-button { display: flex; justify-content: space-between; align-items: center; flex: 1; padding: 12px 14px; border: 0; border-radius: 7px; color: white; background: #617860; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.reset-button { padding: 10px 4px; border: 0; color: #77796f; background: transparent; font-size: 10px; cursor: pointer; }
+.submission-status { margin: 14px 0 0; padding: 10px 12px; border-radius: 7px; color: #536b55; background: #f0f4ed; font-size: 10px; line-height: 1.5; }
 .primary-button:disabled, .search-button:disabled { cursor: default; opacity: .8; }
 .list-heading { align-items: center; }
 .count { margin-left: 5px; color: #b2b2a8; font: 10px Arial, sans-serif; vertical-align: middle; }

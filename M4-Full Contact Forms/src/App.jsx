@@ -1,4 +1,4 @@
-import ContactFormPlaceholder from './components/ContactFormPlaceholder.jsx'
+import RegistrationForm from './components/RegistrationForm.jsx'
 import ContactListPlaceholder from './components/ContactListPlaceholder.jsx'
 import './App.css'
 
@@ -21,11 +21,11 @@ function App() {
         </div>
         <div className="welcome-art" aria-hidden="true">
           <span className="art-dot dot-one" /><span className="art-dot dot-two" />
-          <span className="art-card"><span /><span /><span /></span><span className="art-spark">✳</span>
+          <span className="art-card"><span /><span /><span /></span><span className="art-spark">&#10047;</span>
         </div>
       </section>
       <section className="workspace" aria-label="Contact workspace">
-        <ContactFormPlaceholder /><ContactListPlaceholder />
+        <RegistrationForm /><ContactListPlaceholder />
       </section>
       <footer>Made for keeping good people close.</footer>
     </main>
