@@ -35,6 +35,9 @@ h1, h2, p { margin-top: 0; }
 .form-field input { width: 100%; min-height: 38px; padding: 9px 11px; border: 1px solid #eeede8; border-radius: 7px; outline: none; color: #45473f; background: #fcfcfa; font: inherit; font-size: 11px; }
 .form-field input::placeholder { color: #b0b0a7; }
 .form-field input:focus { border-color: #91a18a; box-shadow: 0 0 0 3px #edf1e8; }
+.form-field input[aria-invalid="true"] { border-color: #c56a5b; }
+.form-field input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px #f8e9e6; }
+.field-error { margin: 0; color: #a64234; font-size: 10px; line-height: 1.4; }
 .form-actions { display: flex; align-items: center; gap: 12px; margin-top: 3px; }
 .primary-button { display: flex; justify-content: space-between; align-items: center; flex: 1; padding: 12px 14px; border: 0; border-radius: 7px; color: white; background: #617860; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
 .reset-button { padding: 10px 4px; border: 0; color: #77796f; background: transparent; font-size: 10px; cursor: pointer; }
