@@ -1,7 +1,9 @@
+import { contactResponseSchema, contactsResponseSchema } from '../schemas/contactResponseSchema.js'
+
 const CONTACTS_RESOURCE = 'contacts'
 
 function getApiUrl() {
-  const apiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '')
+  const apiUrl = import.meta.env?.VITE_API_URL?.trim().replace(/\/+$/, '')
 
   if (!apiUrl || apiUrl.includes('YOUR_PROJECT_ID')) {
     throw new Error('Configure VITE_API_URL in your local .env file before using contacts.')
@@ -42,14 +44,27 @@ async function requestContactsApi(options = {}) {
   }
 }
 
-export async function getContacts() {
-  const contacts = await requestContactsApi()
+export function parseContactsResponse(responseData) {
+  const result = contactsResponseSchema.safeParse(responseData)
 
-  if (!Array.isArray(contacts)) {
-    throw new Error('The contacts service returned an unexpected response.')
+  if (!result.success) {
+    throw new Error('The contacts service returned invalid contact data. Try refreshing the list.')
   }
 
-  return contacts
+  return result.data
+}
+
+export function parseCreatedContactResponse(responseData) {
+  const result = contactResponseSchema.safeParse(responseData)
+  if (!result.success) {
+    throw new Error('The contacts service returned invalid contact data after saving.')
+  }
+
+  return result.data
+}
+
+export async function getContacts() {
+  return parseContactsResponse(await requestContactsApi())
 }
 
 export async function createContact(contact) {
@@ -58,9 +73,5 @@ export async function createContact(contact) {
     body: JSON.stringify(contact),
   })
 
-  if (!createdContact || typeof createdContact !== 'object' || !createdContact.id) {
-    throw new Error('The contacts service did not confirm the new contact.')
-  }
-
-  return createdContact
+  return parseCreatedContactResponse(createdContact)
 }
