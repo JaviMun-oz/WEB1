@@ -1,6 +1,6 @@
-import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
+import { useCreateContact } from '../hooks/useContacts.js'
 import { registrationSchema } from '../schemas/registrationSchema.js'
 
 const defaultValues = {
@@ -11,7 +11,7 @@ const defaultValues = {
 }
 
 function RegistrationForm() {
-  const [submittedContact, setSubmittedContact] = useState(null)
+  const createContactMutation = useCreateContact()
   const {
     register,
     handleSubmit,
@@ -22,13 +22,18 @@ function RegistrationForm() {
     resolver: zodResolver(registrationSchema),
   })
 
-  function onSubmit(formData) {
-    setSubmittedContact(formData)
+  async function onSubmit(formData) {
+    try {
+      await createContactMutation.mutateAsync(formData)
+      reset(defaultValues)
+    } catch {
+      // The mutation error is rendered below.
+    }
   }
 
   function handleReset() {
     reset(defaultValues)
-    setSubmittedContact(null)
+    createContactMutation.reset()
   }
 
   return (
@@ -99,17 +104,16 @@ function RegistrationForm() {
         </div>
 
         <div className="form-actions">
-          <button className="primary-button" type="submit">Add contact <span aria-hidden="true">&#8599;</span></button>
-          <button className="reset-button" type="reset">Reset</button>
+          <button className="primary-button" type="submit" disabled={createContactMutation.isPending}>
+            {createContactMutation.isPending ? 'Saving...' : 'Add contact'}
+            {!createContactMutation.isPending && <span aria-hidden="true">&#8599;</span>}
+          </button>
+          <button className="reset-button" type="reset" disabled={createContactMutation.isPending}>Reset</button>
         </div>
       </form>
 
-      {submittedContact && (
-        <p className="submission-status" role="status">
-          Contact details collected: <strong>{submittedContact.fullName}</strong>
-          {submittedContact.email && <> - {submittedContact.email}</>}
-        </p>
-      )}
+      {createContactMutation.isError && <p className="submission-error" role="alert">{createContactMutation.error.message}</p>}
+      {createContactMutation.isSuccess && <p className="submission-status" role="status">Contact saved successfully.</p>}
     </section>
   )
 }

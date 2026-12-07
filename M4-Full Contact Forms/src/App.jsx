@@ -1,5 +1,5 @@
 import RegistrationForm from './components/RegistrationForm.jsx'
-import ContactListPlaceholder from './components/ContactListPlaceholder.jsx'
+import RegistrationList from './components/RegistrationList.jsx'
 import './App.css'
 
 function App() {
@@ -25,7 +25,7 @@ function App() {
         </div>
       </section>
       <section className="workspace" aria-label="Contact workspace">
-        <RegistrationForm /><ContactListPlaceholder />
+        <RegistrationForm /><RegistrationList />
       </section>
       <footer>Made for keeping good people close.</footer>
     </main>
