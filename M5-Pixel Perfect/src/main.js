@@ -7,7 +7,7 @@ const encounters = [
 ]
 
 document.querySelector('#app').innerHTML = `
-  <div class="min-h-screen overflow-x-clip bg-surface text-ink motion-safe:transition-colors motion-safe:duration-300 motion-reduce:transition-none">
+  <div class="min-h-screen overflow-x-clip bg-surface text-ink selection:bg-pikachu selection:text-midnight motion-safe:transition-colors motion-safe:duration-300 motion-reduce:transition-none">
     <header class="relative z-20 border-b border-line bg-surface/90 backdrop-blur-xl">
       <nav class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12" aria-label="Main navigation">
         <a class="flex items-center gap-2.5 text-[15px] font-bold tracking-tight" href="#home" aria-label="PokéLens AR home">
@@ -23,8 +23,8 @@ document.querySelector('#app').innerHTML = `
       </nav>
     </header>
 
-    <main>
-      <section id="home" class="hero-section relative isolate mx-auto grid max-w-7xl items-center gap-6 px-5 pb-14 pt-10 sm:gap-8 sm:px-8 sm:pb-20 sm:pt-14 md:min-h-[690px] md:grid-cols-[1fr_1.05fr] md:pt-12 lg:px-12 lg:pb-24">
+    <main id="main-content" tabindex="-1">
+      <section id="home" class="hero-section scroll-mt-20 md:scroll-mt-24 relative isolate mx-auto grid max-w-7xl items-center gap-6 px-5 pb-14 pt-10 sm:gap-8 sm:px-8 sm:pb-20 sm:pt-14 md:min-h-[690px] md:grid-cols-[1fr_1.05fr] md:pt-12 lg:px-12 lg:pb-24">
         <div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
         <div class="relative z-10 max-w-2xl">
           <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-ar/25 bg-ar/5 px-3.5 py-2 text-[10px] font-semibold tracking-[.17em] text-ar-ink uppercase"><span class="size-1.5 rounded-full bg-ar shadow-[0_0_12px_#38bdf8]"></span> A new way to see the familiar</p>
@@ -66,7 +66,7 @@ document.querySelector('#app').innerHTML = `
         <div class="border-line md:border-r md:pl-4"><p class="text-base font-semibold tracking-tight text-ink sm:text-lg">Real-time AR</p><p class="mt-1 text-[11px] leading-5 text-subtle sm:text-xs">Encounters in your surroundings</p></div><div class="border-line md:border-r md:pl-6 lg:pl-8"><p class="text-base font-semibold tracking-tight text-ink sm:text-lg">Gesture catching</p><p class="mt-1 text-[11px] leading-5 text-subtle sm:text-xs">Reach out and make your move</p></div><div class="border-line md:border-r md:pl-6 lg:pl-8"><p class="text-base font-semibold tracking-tight text-ink sm:text-lg">Live Pokédex</p><p class="mt-1 text-[11px] leading-5 text-subtle sm:text-xs">Discover who’s close by</p></div><div class="md:pl-6 lg:pl-8"><p class="text-base font-semibold tracking-tight text-ink sm:text-lg">Companion mode</p><p class="mt-1 text-[11px] leading-5 text-subtle sm:text-xs">Bring a partner along</p></div>
       </div></section>
 
-      <section id="experience" class="mx-auto grid max-w-7xl gap-9 px-5 py-16 sm:gap-12 sm:px-8 md:grid-cols-[.8fr_1.2fr] md:items-center md:py-24 lg:px-12 lg:py-32">
+      <section id="experience" class="scroll-mt-20 md:scroll-mt-24 mx-auto grid max-w-7xl gap-9 px-5 py-16 sm:gap-12 sm:px-8 md:grid-cols-[.8fr_1.2fr] md:items-center md:py-24 lg:px-12 lg:py-32">
         <div><p class="eyebrow">A little more wonder</p><h2 class="section-title">The world is your <span class="text-accent-ink">playground.</span></h2><p class="mt-6 max-w-md text-sm leading-7 text-muted sm:text-base">Put on PokéLens and the ordinary takes on a new kind of magic. Look around, find a Pokémon nearby, and let your next little adventure unfold right where you are.</p><a class="text-link motion-safe:transition-all mt-7 inline-flex items-center gap-3" href="#sightings">See who you might meet <span aria-hidden="true">↗</span></a></div>
         <div class="experience-card relative min-h-[350px] overflow-hidden rounded-3xl border border-line p-6 sm:min-h-[420px] sm:p-9">
           <div class="scene-grid absolute inset-0 opacity-60" aria-hidden="true"></div><div class="scene-sun absolute right-[18%] top-[10%] size-36 rounded-full bg-pikachu/10 blur-3xl" aria-hidden="true"></div>
@@ -76,7 +76,7 @@ document.querySelector('#app').innerHTML = `
         </div>
       </section>
 
-      <section id="features" class="bg-surface-raised py-16 text-ink sm:py-20 md:py-28">
+      <section id="features" class="scroll-mt-20 md:scroll-mt-24 bg-surface-raised py-16 text-ink sm:py-20 md:py-28">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div class="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p class="eyebrow">Made for the moment</p><h2 class="section-title">A new lens on <span class="text-accent-ink">every day.</span></h2></div><p class="max-w-md text-sm leading-7 text-muted">Thoughtful technology gives you just enough to make each discovery feel effortless, immersive, and unmistakably yours.</p></div>
           <div class="mt-9 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
             <article class="feature-card border border-line bg-surface text-ink"><div class="feature-icon text-ar-ink dark:text-ar" aria-hidden="true">◎</div><p class="mt-10 text-[10px] font-semibold tracking-[.16em] text-ar-ink dark:text-ar uppercase">01 · See</p><h3 class="mt-3 text-2xl font-semibold tracking-tight">Real-time encounters</h3><p class="mt-3 text-sm leading-6 text-muted">Pokémon appear in your surroundings through a clear, comfortable AR display that feels part of the world.</p><div class="feature-visual viewfinder" aria-hidden="true"><span class="viewfinder-corner"></span><span class="viewfinder-center">✦</span><span class="viewfinder-tag">POKÉMON FOUND</span></div></article>
@@ -86,13 +86,13 @@ document.querySelector('#app').innerHTML = `
         </div>
       </section>
 
-      <section id="sightings" class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 md:py-28 lg:px-12">
+      <section id="sightings" class="scroll-mt-20 md:scroll-mt-24 relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 md:py-28 lg:px-12">
         <div class="absolute right-0 top-10 -z-10 size-72 rounded-full bg-ar/5 blur-3xl" aria-hidden="true"></div><div class="flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p class="eyebrow">The neighborhood Pokédex</p><h2 class="section-title">Who’s out <span class="text-accent-ink">there?</span></h2></div><p class="max-w-md text-sm leading-7 text-muted">Every place has its own surprises. Here are a few familiar faces you could imagine meeting along the way.</p></div>
         <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${encounters.map((pokemon) => `<article class="encounter-card tone-${pokemon.tone} motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1 motion-reduce:transition-none relative min-h-[290px] overflow-hidden rounded-2xl border border-line p-6"><span class="absolute right-5 top-5 text-[10px] font-semibold tracking-[.15em] text-subtle">Nº ${pokemon.number}</span><div class="encounter-orbit absolute -right-8 top-8 size-52 rounded-full border border-line" aria-hidden="true"></div><div class="encounter-orbit absolute -right-2 top-14 size-40 rounded-full border border-line" aria-hidden="true"></div><div class="absolute ${pokemon.position} -translate-x-1/2 -translate-y-1/2 text-7xl drop-shadow-[0_12px_20px_#0008]" aria-hidden="true">${pokemon.symbol}</div><div class="absolute bottom-6 left-6"><h3 class="text-2xl font-semibold tracking-tight text-ink">${pokemon.name}</h3><p class="mt-1 text-xs text-muted">${pokemon.type}</p></div><span class="absolute bottom-7 right-6 ${pokemon.accent} text-lg" aria-hidden="true">↗</span></article>`).join('')}</div>
         <p class="mt-5 text-center text-[10px] leading-5 text-subtle">Pokémon names and characters are shown for an unofficial educational fan project. Encounters shown are illustrative.</p>
       </section>
 
-      <section id="discover" class="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 md:pb-28 lg:px-12">
+      <section id="discover" class="scroll-mt-20 md:scroll-mt-24 mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 md:pb-28 lg:px-12">
         <div class="cta-panel relative overflow-hidden rounded-[2rem] border border-ar/30 px-6 py-12 text-center text-ink sm:px-12 sm:py-16">
           <div class="cta-glow absolute -right-12 -top-32 size-96 rounded-full bg-ar/15 blur-3xl" aria-hidden="true"></div><div class="cta-glow absolute -bottom-48 -left-20 size-96 rounded-full bg-pikachu/10 blur-3xl" aria-hidden="true"></div>
           <div class="relative mx-auto max-w-2xl"><span class="mx-auto mb-6 grid size-12 place-items-center rounded-full border border-pikachu/30 bg-pikachu/10 text-xl text-accent-ink dark:text-pikachu" aria-hidden="true">✦</span><p class="eyebrow">The next adventure starts here</p><h2 class="text-4xl leading-[1.02] font-semibold tracking-[-.065em] sm:text-6xl">Look at the world<br> <span class="text-accent-ink">a little differently.</span></h2><p class="mx-auto mt-5 max-w-lg text-sm leading-7 text-muted">PokéLens AR is a fictional vision of a more playful everyday. Explore the experience and imagine what you might discover.</p><a class="button-primary motion-safe:transition-all motion-safe:hover:-translate-y-0.5 mt-8" href="#home">Back to the beginning <span aria-hidden="true">↑</span></a><p class="mt-5 text-xs text-subtle">Fictional product concept · €349</p></div>
