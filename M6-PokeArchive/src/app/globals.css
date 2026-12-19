@@ -584,3 +584,6 @@ p[role="alert"] {
     width: 80px;
   }
 }
+.species .label {
+  color: #b8172d;
+}

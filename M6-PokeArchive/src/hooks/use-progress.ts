@@ -1,4 +1,4 @@
-"use client";
+
 import { useEffect, useSyncExternalStore } from "react";
 import { parseCaught } from "@/lib/tracker";
 

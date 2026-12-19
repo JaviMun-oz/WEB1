@@ -55,7 +55,6 @@ export function Pokedex({
       }
       setData(result);
       clear();
-      setLimit(48);
     } catch {
       setMessage("Couldn’t load the Pokédex. Check your connection.");
     } finally {
@@ -173,7 +172,7 @@ export function Pokedex({
                   <button
                     className="species"
                     disabled={!saved}
-                    aria-label={label(entry.name) + " caught"}
+
                     aria-pressed={caught.has(entry.nationalNumber)}
                     onClick={() => toggleCaught(slug, entry.nationalNumber)}
                   >
@@ -185,10 +184,13 @@ export function Pokedex({
                       width={96}
                       height={96}
                       unoptimized
-                      alt={label(entry.name) + " sprite"}
+                      alt=""
                       className="mx-auto"
                       onError={(e) => {
-                        e.currentTarget.alt = "Sprite unavailable";
+                        if (
+                          e.currentTarget.src.endsWith("/cover-placeholder.svg")
+                        )
+                          return;
                         e.currentTarget.src = "/cover-placeholder.svg";
                       }}
                     />

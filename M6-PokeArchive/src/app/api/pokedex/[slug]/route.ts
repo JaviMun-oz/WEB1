@@ -1,4 +1,4 @@
-import { games } from "@/data/games";
+import { findGameBySlug } from "@/lib/games";
 import { ApiError, failure, invalid, parameters } from "@/server/api";
 import { getPokedex } from "@/server/pokeapi";
 export async function GET(
@@ -10,7 +10,7 @@ export async function GET(
     for (const key of params.keys())
       if (key !== "dex") invalid("Unknown parameter: " + key);
     const { slug } = await context.params;
-    const game = games.find((g) => g.slug === slug);
+    const game = findGameBySlug(slug);
     if (!game) throw new ApiError(404, "GAME_NOT_FOUND", "Game not found.");
     return Response.json(
       await getPokedex(game, params.get("dex") ?? undefined),

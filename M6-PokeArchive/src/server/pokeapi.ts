@@ -21,6 +21,7 @@ function normalize(data: PokeApiDex, dex: Dex): PokemonEntry[] {
     !data.pokemon_entries.length
   )
     throw Error("Invalid Pokédex");
+  const seen = new Set<number>();
   return data.pokemon_entries
     .map(({ entry_number: regionalNumber, pokemon_species: species }) => {
       const nationalNumber = Number(
@@ -33,9 +34,11 @@ function normalize(data: PokeApiDex, dex: Dex): PokemonEntry[] {
         // Both Unova lists begin with Victini at #000.
         regionalNumber < 0 ||
         typeof species.name !== "string" ||
-        !species.name
+        !species.name.trim() ||
+        seen.has(nationalNumber)
       )
         throw Error("Invalid entry");
+      seen.add(nationalNumber);
       return {
         regionalNumber,
         nationalNumber,

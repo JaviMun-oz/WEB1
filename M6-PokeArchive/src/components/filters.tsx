@@ -13,7 +13,7 @@ export function Filters({ fields, sorts, values, action }: Props) {
   const [matches, setMatches] = useState<Game[]>([]);
   const [status, setStatus] = useState("");
   useEffect(() => {
-    if (!term) return;
+    if (!term.trim()) return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       if (!form.current) return;
@@ -64,7 +64,7 @@ export function Filters({ fields, sorts, values, action }: Props) {
           onChange={(e) => {
             setMatches([]);
             setStatus("Searching…");
-            setTerm(e.target.value.trim());
+            setTerm(e.target.value);
           }}
           name="q"
           defaultValue={values.q}
@@ -108,7 +108,7 @@ export function Filters({ fields, sorts, values, action }: Props) {
           Clear filters
         </Link>
       </div>
-      {term && (
+      {term.trim() && (
         <div
           className="col-span-full bg-white rounded-xl px-4 py-2"
           aria-live="polite"

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { RegionalDex } from "@/components/regional-dex";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { games } from "@/data/games";
+import { findGameBySlug } from "@/lib/games";
 import { related } from "@/lib/catalogue";
 import { GameCover } from "@/components/game-cover";
 import { GameGrid } from "@/components/game-card";
@@ -10,7 +10,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 async function findGame({ params }: Props) {
   const { slug } = await params;
-  return games.find((game) => game.slug === slug) ?? notFound();
+  return findGameBySlug(slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
   const game = await findGame(props);

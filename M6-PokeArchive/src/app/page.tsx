@@ -54,17 +54,19 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <dl className="stats">
+      <div className="stats">
         <div className="wrap grid grid-cols-2 md:grid-cols-4">
           {facts.map(([Icon, value, label]) => (
             <div key={label} className="fact">
-              <Icon size={29} />
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+              <Icon size={29} aria-hidden="true" />
+              <dl className="contents">
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </dl>
             </div>
           ))}
         </div>
-      </dl>
+      </div>
       <section className="wrap featured" id="featured">
         <div className="label flex gap-2 items-center">
           <Star size={15} fill="currentColor" /> Editor’s picks
