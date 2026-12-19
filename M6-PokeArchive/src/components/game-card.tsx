@@ -6,7 +6,7 @@ export function GameCard({ game }: { game: Game }) {
   return (
     <article>
       <Link className="block" prefetch={false} href={"/games/" + game.slug}>
-        <GameCover src={game.coverImage} />
+        <GameCover src={game.coverImage} title={game.title} />
         <div className="label flex items-center gap-2">
           {game.releaseYear}
           <span>/</span>

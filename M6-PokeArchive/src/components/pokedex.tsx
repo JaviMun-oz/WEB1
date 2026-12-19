@@ -1,4 +1,8 @@
 "use client";
+import { Progress } from "./progress";
+import { useProgress, toggleCaught, resetProgress } from "@/hooks/use-progress";
+import { combinedSpecies, filterEntries } from "@/lib/tracker";
+import { Check, Plus } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import type { PokedexData } from "@/types/pokedex";
@@ -7,10 +11,12 @@ function label(name: string) {
 }
 export function Pokedex({
   slug,
+  title,
   initial,
   error,
 }: {
   slug: string;
+  title: string;
   initial?: PokedexData;
   error?: string;
 }) {
@@ -19,6 +25,19 @@ export function Pokedex({
   const [pending, setPending] = useState(false);
   const [choice, setChoice] = useState(initial?.selected.name);
   const [limit, setLimit] = useState(48);
+  const saved = useProgress([slug])?.[slug];
+  const caught = saved?.caught ?? new Set<number>();
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("all");
+  const visible = filterEntries(data?.entries ?? [], caught, query, status);
+  const regional = new Set(data?.entries.map((e) => e.nationalNumber));
+  const combined = combinedSpecies(data?.versionGroup ?? "");
+  for (const id of regional) combined.add(id);
+  function clear() {
+    setQuery("");
+    setStatus("all");
+    setLimit(48);
+  }
   async function load(name?: string) {
     setChoice(name);
     setMessage(undefined);
@@ -35,6 +54,7 @@ export function Pokedex({
         return;
       }
       setData(result);
+      clear();
       setLimit(48);
     } catch {
       setMessage("Couldn’t load the Pokédex. Check your connection.");
@@ -81,37 +101,121 @@ export function Pokedex({
         data && (
           <>
             <p className="max-w-3xl text-sm">{data.notice}</p>
-            <div className="label my-6">
-              {label(data.selected.name)} · {data.entries.length} species
-            </div>
-            <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-              {data.entries.slice(0, limit).map((entry) => (
-                <li
-                  key={entry.nationalNumber}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center"
-                >
-                  <div className="label">
-                    #{String(entry.regionalNumber).padStart(3, "0")}
-                  </div>
-                  <Image
-                    src={entry.sprite}
-                    width={96}
-                    height={96}
-                    unoptimized
-                    alt=""
-                    className="mx-auto"
-                    onError={(e) => {
-                      e.currentTarget.src = "/cover-placeholder.svg";
-                    }}
+            {saved?.warning && <p role="alert">{saved.warning}</p>}
+            {saved ? (
+              <div className="grid gap-4 my-6 sm:grid-cols-2">
+                <Progress
+                  title={label(data.selected.name)}
+                  caught={caught}
+                  members={regional}
+                />
+                {data.pokedexes.length > 1 && (
+                  <Progress
+                    title="All regions · unique species"
+                    caught={caught}
+                    members={combined}
                   />
-                  <strong className="block text-sm">{label(entry.name)}</strong>
-                  <span className="text-xs text-slate-600">
-                    National #{entry.nationalNumber}
-                  </span>
+                )}
+              </div>
+            ) : (
+              <p role="status">Loading saved progress…</p>
+            )}
+            <div className="tracker-controls">
+              <label>
+                Find Pokémon
+                <input
+                  type="search"
+                  placeholder="Name or number"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setLimit(48);
+                  }}
+                />
+              </label>
+              <label>
+                Status
+                <select
+                  value={status}
+                  onChange={(e) => {
+                    setStatus(e.target.value);
+                    setLimit(48);
+                  }}
+                >
+                  <option value="all">All Pokémon</option>
+                  <option value="caught">Caught</option>
+                  <option value="uncaught">Uncaught</option>
+                </select>
+              </label>
+              <button
+                className="reset"
+                disabled={!caught.size}
+                onClick={() => resetProgress(slug, title)}
+              >
+                Reset game
+              </button>
+            </div>
+            <p className="my-4 text-sm" role="status">
+              Showing {Math.min(limit, visible.length)} of {visible.length}{" "}
+              matches
+            </p>
+            {!visible.length && (
+              <div className="empty">
+                <p>No Pokémon match these filters.</p>
+                <button className="button mt-4" onClick={clear}>
+                  Clear filters
+                </button>
+              </div>
+            )}
+            <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+              {visible.slice(0, limit).map((entry) => (
+                <li key={entry.nationalNumber}>
+                  <button
+                    className="species"
+                    disabled={!saved}
+                    aria-label={label(entry.name) + " caught"}
+                    aria-pressed={caught.has(entry.nationalNumber)}
+                    onClick={() => toggleCaught(slug, entry.nationalNumber)}
+                  >
+                    <span className="label">
+                      #{String(entry.regionalNumber).padStart(3, "0")}
+                    </span>
+                    <Image
+                      src={entry.sprite}
+                      width={96}
+                      height={96}
+                      unoptimized
+                      alt={label(entry.name) + " sprite"}
+                      className="mx-auto"
+                      onError={(e) => {
+                        e.currentTarget.alt = "Sprite unavailable";
+                        e.currentTarget.src = "/cover-placeholder.svg";
+                      }}
+                    />
+                    <strong className="block text-sm">
+                      {label(entry.name)}
+                    </strong>
+                    <span className="text-xs text-slate-600">
+                      National #{entry.nationalNumber}
+                    </span>
+                    <span className="catch-state">
+                      {caught.has(entry.nationalNumber) ? (
+                        <>
+                          <Check size={15} />
+                          Caught
+                        </>
+                      ) : (
+                        <>
+                          <Plus size={15} />
+                          Uncaught
+                        </>
+                      )}
+                    </span>
+                  </button>
                 </li>
               ))}
             </ol>
-            {limit < data.entries.length && (
+            {limit < visible.length && (
               <button
                 className="button mt-6 cursor-pointer"
                 onClick={() => setLimit(limit + 48)}

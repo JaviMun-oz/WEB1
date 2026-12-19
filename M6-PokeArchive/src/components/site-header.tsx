@@ -16,6 +16,7 @@ export function SiteHeader() {
         <nav className="flex items-center gap-6 sm:gap-10" aria-label="Main">
           <Link href="/">Home</Link>
           <Link href="/games">Games</Link>
+          <Link href="/tracker">Tracker</Link>
           <a
             className="hidden sm:flex items-center gap-1"
             href="https://www.pokemon.com/us"

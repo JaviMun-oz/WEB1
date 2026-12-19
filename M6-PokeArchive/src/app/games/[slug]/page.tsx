@@ -42,7 +42,7 @@ export default async function GamePage(props: Props) {
       <h1>{game.title}</h1>
       <div className="grid gap-8 md:grid-cols-2 md:gap-14">
         <div>
-          <GameCover src={game.coverImage} />
+          <GameCover src={game.coverImage} title={game.title} />
           <h2 className="small-title">
             {game.generation ? "Adventure" : "Gameplay"}
           </h2>
@@ -64,24 +64,27 @@ export default async function GamePage(props: Props) {
             Game source ↗
           </a>
           {game.generation && (
-            <section className="mt-8 rounded-xl bg-slate-50 p-6">
-              <h2 className="small-title mt-0!">Pokédex tracker</h2>
-              <p>Completion tracking for {game.region} is coming soon.</p>
-            </section>
+            <div className="mt-6">
+              <a className="button" href="#tracker">
+                Go to Pokédex ↓
+              </a>
+            </div>
           )}
         </div>
       </div>
       {game.generation && (
-        <Suspense
-          key={game.slug}
-          fallback={
-            <p className="my-12" role="status">
-              Loading regional Pokédex…
-            </p>
-          }
-        >
-          <RegionalDex game={game} />
-        </Suspense>
+        <div id="tracker" className="scroll-mt-6">
+          <Suspense
+            key={game.slug}
+            fallback={
+              <p className="my-12" role="status">
+                Loading regional Pokédex…
+              </p>
+            }
+          >
+            <RegionalDex game={game} />
+          </Suspense>
+        </div>
       )}
       {recommendations.length > 0 && (
         <section className="mt-16">
