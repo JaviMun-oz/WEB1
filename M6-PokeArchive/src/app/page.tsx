@@ -39,7 +39,7 @@ export default function Home() {
                 Featured games <ArrowDown size={18} />
               </a>
               <Link href="/games">
-                Archive overview <ArrowRight size={17} />
+                Browse all games <ArrowRight size={17} />
               </Link>
             </div>
           </div>
