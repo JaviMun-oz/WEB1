@@ -1,0 +1,342 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+:root {
+  --red: #df2037;
+  --ink: #161923;
+}
+body {
+  font-family: "Manrope Variable", Arial, sans-serif;
+  color: var(--ink);
+  font-weight: 550;
+}
+.wrap {
+  width: min(1160px, 88%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #e6e7ea;
+}
+header .wrap {
+  height: 78px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -1.3px;
+}
+.brand span,
+em,
+.label,
+nav a:hover,
+article a:hover {
+  color: var(--red);
+}
+.brand i {
+  width: 34px;
+  aspect-ratio: 1;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: linear-gradient(var(--red) 43%, var(--ink) 43% 57%, white 57%);
+  display: grid;
+  place-items: center;
+  transform: rotate(-25deg);
+  margin-right: 10px;
+}
+.brand i:after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+nav,
+.actions,
+.button {
+  font-size: 14px;
+  font-weight: 800;
+}
+.hero {
+  background: linear-gradient(100deg, #fff 32%, #f4f4f8);
+  overflow: hidden;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  padding-block: clamp(54px, 6vw, 92px);
+}
+.label,
+.games-topline {
+  font: bold 12px monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.55px;
+}
+.label i {
+  display: inline-block;
+  width: 25px;
+  height: 3px;
+  background: currentColor;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(46px, 6.1vw, 84px);
+  margin: 23px 0;
+}
+em {
+  font-style: normal;
+}
+p {
+  color: #596071;
+  line-height: 1.7;
+}
+.hero p,
+.overview p {
+  max-width: 455px;
+  font-size: 17px;
+}
+.actions,
+.overview .button {
+  margin-top: 30px;
+}
+.actions a,
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.button {
+  background: var(--red);
+  color: white;
+  padding: 15px 22px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px #be112222;
+}
+.button:hover {
+  background: #bd1529;
+}
+.art {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.art:before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(#afb2c0 1px, transparent 1.4px) 0 0/15px 15px;
+  mask-image: radial-gradient(closest-side, black, transparent);
+}
+.ring,
+.ball,
+.ball div {
+  border-radius: 50%;
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.ring {
+  width: 83%;
+  border: 1px solid #d5d7df;
+  outline: 1px dashed #c3c6d0;
+  outline-offset: 22px;
+}
+.ring:before {
+  position: absolute;
+  content: "";
+  width: 72%;
+  height: 8%;
+  bottom: 3%;
+  background: #15182355;
+  filter: blur(14px);
+  border-radius: 50%;
+}
+.ring b {
+  position: absolute;
+  top: 6%;
+  right: 9%;
+  font-size: 40px;
+  color: var(--red);
+}
+.ring b + b {
+  top: 68%;
+  left: 0;
+  right: auto;
+  color: var(--ink);
+  font-size: 28px;
+}
+.ball {
+  width: 80%;
+  background:
+    radial-gradient(ellipse 20% 12% at 37% 14%, #fff9, transparent),
+    radial-gradient(
+      circle at 34% 23%,
+      #fff2 12%,
+      transparent 35%,
+      #14162a25 57%,
+      #15172d70 73%,
+      #ffffffcc 86%
+    ),
+    linear-gradient(#ff2037 45%, #161823 45% 55%, white 55%);
+  transform: rotate(-24deg);
+  box-shadow:
+    inset -8px -12px 25px #21163829,
+    inset 5px 5px 12px #fff5;
+}
+.ball div {
+  width: 36%;
+  background: #151722;
+  box-shadow: 0 5px 4px #0004;
+}
+.ball div:before,
+.ball div:after {
+  position: absolute;
+  content: "";
+  width: 73%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#fff, #bdc3cf);
+}
+.ball div:after {
+  width: 51%;
+  box-shadow: 0 3px 6px #0006;
+  background: linear-gradient(white, #eef0f4);
+}
+.stats,
+footer {
+  background: var(--ink);
+  color: white;
+  padding: 32px 0;
+}
+.fact {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  column-gap: 18px;
+  align-items: center;
+  border-left: 1px solid #ffffff26;
+}
+.fact:first-child {
+  border: 0;
+}
+.fact svg {
+  color: #ff5969;
+  grid-row: 1/3;
+}
+.fact dt {
+  font-size: 13px;
+  color: #c5c6cf;
+}
+.fact dd {
+  grid-row: 1;
+  grid-column: 2;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.2;
+}
+.featured,
+.overview {
+  padding-block: 64px 90px;
+}
+h2 {
+  font-size: clamp(32px, 3vw, 44px);
+  margin: 14px 0 30px;
+}
+article img {
+  border-radius: 13px;
+  width: 100%;
+  border: 1px solid #0001;
+}
+article .label {
+  margin: 19px 0 10px;
+  font-size: 11px;
+}
+h3 {
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+article p,
+footer p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+footer p {
+  color: #ccc;
+}
+footer .brand span {
+  color: #ff586a;
+}
+.games-topline {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 6%;
+  background: #f4f5f8;
+}
+.overview h2 {
+  font-size: 26px;
+  margin: 32px 0 12px;
+}
+.overview p {
+  max-width: 640px;
+}
+@media (max-width: 767px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding-block: 44px;
+  }
+  .art {
+    width: min(76%, 320px);
+    margin: 48px auto 0;
+  }
+  .fact:nth-child(3) {
+    border: 0;
+  }
+  .stats .wrap {
+    row-gap: 24px;
+  }
+  .fact {
+    column-gap: 9px;
+  }
+  .fact dt {
+    font-size: 12px;
+  }
+  .fact dd {
+    font-size: 24px;
+  }
+  .actions {
+    font-size: 13px;
+    gap: 14px;
+  }
+  .button {
+    padding: 13px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: clamp(39px, 11vw, 64px);
+  }
+  .games-topline {
+    letter-spacing: 0;
+    font-size: 10px;
+  }
+  .featured {
+    padding-top: 44px;
+  }
+}
