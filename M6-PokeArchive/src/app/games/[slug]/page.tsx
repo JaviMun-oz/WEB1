@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { RegionalDex } from "@/components/regional-dex";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { games } from "@/data/games";
@@ -5,9 +7,7 @@ import { related } from "@/lib/catalogue";
 import { GameCover } from "@/components/game-cover";
 import { GameGrid } from "@/components/game-card";
 type Props = { params: Promise<{ slug: string }> };
-export function generateStaticParams() {
-  return games.map(({ slug }) => ({ slug }));
-}
+
 async function findGame({ params }: Props) {
   const { slug } = await params;
   return games.find((game) => game.slug === slug) ?? notFound();
@@ -71,6 +71,18 @@ export default async function GamePage(props: Props) {
           )}
         </div>
       </div>
+      {game.generation && (
+        <Suspense
+          key={game.slug}
+          fallback={
+            <p className="my-12" role="status">
+              Loading regional Pokédex…
+            </p>
+          }
+        >
+          <RegionalDex game={game} />
+        </Suspense>
+      )}
       {recommendations.length > 0 && (
         <section className="mt-16">
           <h2>Related games</h2>

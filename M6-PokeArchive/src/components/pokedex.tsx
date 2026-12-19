@@ -1,0 +1,127 @@
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+import type { PokedexData } from "@/types/pokedex";
+function label(name: string) {
+  return name.replaceAll("-", " ").replace(/\b[a-z]/g, (c) => c.toUpperCase());
+}
+export function Pokedex({
+  slug,
+  initial,
+  error,
+}: {
+  slug: string;
+  initial?: PokedexData;
+  error?: string;
+}) {
+  const [data, setData] = useState(initial);
+  const [message, setMessage] = useState(error);
+  const [pending, setPending] = useState(false);
+  const [choice, setChoice] = useState(initial?.selected.name);
+  const [limit, setLimit] = useState(48);
+  async function load(name?: string) {
+    setChoice(name);
+    setMessage(undefined);
+    setPending(true);
+    try {
+      const response = await fetch(
+        "/api/pokedex/" +
+          slug +
+          (name ? "?dex=" + encodeURIComponent(name) : ""),
+      );
+      const result = await response.json();
+      if (!response.ok) {
+        setMessage(result.error.message);
+        return;
+      }
+      setData(result);
+      setLimit(48);
+    } catch {
+      setMessage("Couldn’t load the Pokédex. Check your connection.");
+    } finally {
+      setPending(false);
+    }
+  }
+  return (
+    <section
+      className="mt-14 border-t border-slate-200 pt-8"
+      aria-busy={pending}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <h2 className="my-0!">Regional Pokédex</h2>
+        {data && data.pokedexes.length > 1 && (
+          <select
+            aria-label="Regional Pokédex"
+            className="border border-slate-300 rounded-lg p-3 font-bold"
+            disabled={pending}
+            value={choice}
+            onChange={(e) => load(e.target.value)}
+          >
+            {data.pokedexes.map((d) => (
+              <option key={d.id} value={d.name}>
+                {label(d.name)}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+      {pending ? (
+        <p role="status">Loading Pokédex…</p>
+      ) : message ? (
+        <div role="alert">
+          <p>{message}</p>
+          <button
+            className="button mt-3 cursor-pointer"
+            onClick={() => load(choice)}
+          >
+            Retry
+          </button>
+        </div>
+      ) : (
+        data && (
+          <>
+            <p className="max-w-3xl text-sm">{data.notice}</p>
+            <div className="label my-6">
+              {label(data.selected.name)} · {data.entries.length} species
+            </div>
+            <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+              {data.entries.slice(0, limit).map((entry) => (
+                <li
+                  key={entry.nationalNumber}
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center"
+                >
+                  <div className="label">
+                    #{String(entry.regionalNumber).padStart(3, "0")}
+                  </div>
+                  <Image
+                    src={entry.sprite}
+                    width={96}
+                    height={96}
+                    unoptimized
+                    alt=""
+                    className="mx-auto"
+                    onError={(e) => {
+                      e.currentTarget.src = "/cover-placeholder.svg";
+                    }}
+                  />
+                  <strong className="block text-sm">{label(entry.name)}</strong>
+                  <span className="text-xs text-slate-600">
+                    National #{entry.nationalNumber}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            {limit < data.entries.length && (
+              <button
+                className="button mt-6 cursor-pointer"
+                onClick={() => setLimit(limit + 48)}
+              >
+                Show more Pokémon
+              </button>
+            )}
+          </>
+        )
+      )}
+    </section>
+  );
+}
