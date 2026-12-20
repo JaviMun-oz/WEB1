@@ -20,7 +20,7 @@ npm run build
 npm run start
 ```
 
-**Production URL:** <!-- Add Vercel deployment URL here if deployed. -->
+**Production URL:** https://m6pokearchive.vercel.app/
 
 ## Core Features
 
